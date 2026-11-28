@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\usepackage{needspace}
+\newcommand{\FS}{\operatorname{FS}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Dyadic Relation Rank and Lower Bounds\\ for Finite-Sums Folkman Numbers}
+\author{Alex Chengyu Li}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How long must an interval starting at $1$ be so that every colouring with
+$r$ colours forces $k$ distinct numbers whose nonempty subset sums all
+lie in the interval and have one colour? Write $F(k,r)$ for the minimum
+length. For large $k$ we nearly double the exponent in the two-colour
+lower bound of Balogh, Eberhard, Narayanan, Treglown and Wagner. For all
+integers $k\ge14$ and $r\ge2$ we prove
+\[
+ F(k,r)>\left\lfloor r^{\,2^k/(k+4)-4k^2}\right\rfloor.
+\]
+The exponent of $r$ is asymptotic to $2^k/k$. For two colours the explicit
+bound improves the earlier one for $k\ge16$ and is weaker for $k=14,15$.
+We use their random colouring along doubling chains. Distinct subset sums
+on the same chain give linear equations for the chosen numbers. We use
+the number of independent equations to bound both how many choices are
+possible and how likely each is to give sums of one colour. The growth
+of $F(k,2)$ remains open.
+\end{abstract}
+
+\section{Finite sums and the lower bound}
+
+Colour the interval $\{1,2,3\}$ by making $1$ and $2$ red and $3$
+blue. The only pair of distinct numbers whose sum stays in the interval is $\{1,2\}$. Its
+sum is $3$, so the pair and its sum do not all have the same colour.
+Thus this colouring of the first three integers avoids the desired
+pattern. With $k$ chosen numbers, we require all the nonempty subset sums
+to be in the interval and to have one colour.
+
+Write $[N]=\{1,\ldots,N\}$. For a finite set $A$ of positive integers, the
+set of sums of its nonempty subsets is
+\[
+ \FS(A)=\left\{\sum_{a\in B}a:\varnothing\ne B\subseteq A\right\}.
+\]
+In the example $\FS(\{1,2\})=\{1,2,3\}$. Different subsets can also give
+the same sum, as $1+2=3$ shows for $\{1,2,3\}$. Since the numbers are
+positive, all the sums are in $[N]$ precisely when the sum of all the
+elements of $A$ is at most $N$. A colouring assigns a colour to each
+number. A set is \emph{monochromatic} when all its numbers have the same
+colour.
+
+Folkman's theorem guarantees the existence of a least $N=F(k,r)$ such
+that every $r$-colouring of $[N]$ contains a set $A$ of $k$ distinct
+positive integers with $\FS(A)\subseteq[N]$ monochromatic.
+The example gives $F(2,2)>3$. In general, one colouring that avoids
+the pattern at length $N$ proves $F(k,r)>N$. A colouring of a shorter
+interval can be obtained by restricting that colouring.
+
+Folkman and Sanders proved the finite-sums theorem, which also follows
+from Rado's theorem \cite[\S~3.4, p.~81]{GRS1990}.
+We use the convention $F(k)=F(k,2)$. The problem of estimating $F(k)$ is
+listed as \href{https://www.erdosproblems.com/531}{Erd\H{o}s Problem 531},
+whose page gives Erd\H{o}s \cite[p.~122]{Erdos1973} as its source.
+Erd\H{o}s and Spencer \cite{ErdosSpencer1989} proved
+$F(k)>2^{ck^2/\log k}$ for an absolute constant $c>0$. They coloured
+$[N]$ uniformly at random, counted $k$-sets according to the number of
+their distinct subset sums, and weighed this count against the
+probability that all these sums have one colour.
+Balogh, Eberhard, Narayanan, Treglown and Wagner \cite{BENTW2017} proved
+\begin{equation}\label{eq:prior}
+ F(k,2)\ge 2^{\,2^{k-1}/k}\qquad(k\ge2).
+\end{equation}
+For large $k$, we nearly double the exponent in this two-colour lower
+bound. At $k=16$ the earlier bound says $F(16)\ge2^{2048}$, and the new
+one says $F(16)>2^{2252.8}$. In particular, there is an avoiding
+two-colouring of the first $\lfloor2^{2252.8}\rfloor$ integers.
+The true growth of $F(k)$ remains open, and the available upper bounds
+are much larger.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:main}
+For all integers $k\ge14$ and $r\ge2$, define
+\[
+ T_k=\frac{2^k}{k+4}-4k^2.
+\]
+Then $F(k,r)>\lfloor r^{T_k}\rfloor$.
+\end{theorem}
+
+Taking a base-$r$ logarithm expresses this lower bound on the scale of
+the exponent.
+
+\begin{corollary}\label{cor:asymptotic}
+As $k\to\infty$, uniformly over integers $r\ge2$,
+\[
+ \log_r F(k,r)\ge(1-o(1))\frac{2^k}{k}.
+\]
+\end{corollary}
+
+The term $o(1)$ denotes an error tending to zero as $k$ grows, with the same
+error bound for every $r\ge2$. For two colours the leading coefficient of
+$2^k/k$ in the lower bound for $\log_2 F(k)$ rises from $1/2$ to $1$.
+
+\paragraph{Proof idea.}
+Balogh et al.\ group integers into chains by repeated doubling. The
+chains starting from $1$ and $5$ are $1,2,4,8,\ldots$ and $5,10,20,\ldots$.
+Each chain has an independent random starting colour and subsequent
+colours alternate in the two-colour case. Members of a chain have the
+same \emph{odd part}, the odd integer left after dividing out all factors
+of two. For $A=\{1,4\}$ the subset sums are $1,4,5$. The colours of $1$
+and $4$ agree automatically. The separate starting colour at $5$ agrees
+with them with probability $1/2$. If the sums had been in three separate
+chains, as for $A=\{3,5\}$, the probability would have been $1/4$.
+
+The same coincidence also restricts the choice of generators. For
+$A=\{a_1,a_2\}$ with $a_1<a_2$, doubling $a_1$ twice to get $a_2$ gives
+the equation $a_2=4a_1$, so choosing $a_1$ determines $a_2$. For the three
+generators $1,4,16$, the equations $a_2=4a_1$ and $a_3=4a_2$ already imply
+$a_3=16a_1$. The \emph{dyadic relation rank} is the largest number of
+independent equations supplied by coincidences of odd parts among
+distinct subset sums.
+
+Section~\ref{sec:colour} explains the earlier construction and two
+facts proved by Balogh et al. Repeated subset sums make monochromaticity
+impossible in their colouring, and a candidate with distinct subset
+sums meets at least $2^{k-1}$ chains.
+Section~\ref{sec:collisions} shows that low rank limits how many
+distinct sums can share odd parts. Matching colours across many
+independent chains is unlikely. Section~\ref{sec:count} shows that high
+rank leaves few possible sets of generators. Section~\ref{sec:finish}
+combines the bounds at each rank to show that the average number of
+monochromatic candidates is below one. If every colouring generated
+by the rule had at least one such candidate, the average would be at
+least one. The final section
+shows why this average-count test for the same colouring cannot give a
+larger leading coefficient.
+
+\paragraph{Comparison with earlier bounds.}
+Taylor \cite{Taylor1981}, working with the disjoint unions theorem,
+showed that $F(k)$ is bounded above by a tower of threes of height $4k-3$.
+We quote the bound in this form from Erd\H{o}s and Spencer
+\cite[p.~163]{ErdosSpencer1989}.
+
+The original statement of \eqref{eq:prior} includes $k=1$, at which
+its right side is $2$ but $F(1)=1$.
+For two colours, the explicit bound of Theorem~\ref{thm:main} is weaker
+than \eqref{eq:prior} for $k=14$ and $k=15$ and stronger for every
+$k\ge16$. Indeed
+\[
+ T_k-\frac{2^{k-1}}{k}=\frac{2^{k-1}(k-4)}{k(k+4)}-4k^2 .
+\]
+This difference is negative for $k=14,15$ and equals $1024/5$ at $k=16$.
+For $k\ge16$, passing from $k$ to $k+1$ multiplies the first term by more
+than $1.7$ and $4k^2$ by less than $1.2$, so the difference stays positive.
+Table~\ref{tab:compare} lists the exponents for $14\le k\le20$.
+For $r\ge3$ two comparisons are useful. First, one can extend the
+construction of \cite{BENTW2017} by cycling through the $r$ colours
+along each doubling chain. The extension gives
+\[
+ \log_rF(k,r)>\frac{2^{k-1}-1}{k}\qquad(k\ge2,\ r\ge2).
+\]
+The calculation follows Lemma~\ref{lem:colour}. By the comparison above,
+Theorem~\ref{thm:main} improves this bound for every $k\ge16$ and every
+$r\ge2$, and is weaker for $k=14,15$ and every $r$. Second, any two
+elements of a monochromatic $k$-set $A$ with $\FS(A)\subseteq[N]$ form such
+a $2$-set, so $F(k,r)\ge F(2,r)$. A colouring of $[n]$ without
+monochromatic solutions of $x+y=z$ has none with $x\ne y$ either, so
+$F(2,r)>S(r)\ge(3^r-1)/2$. Here the Schur number $S(r)$ is the largest $n$
+for which $[n]$ has such an $r$-colouring, and the last inequality follows
+from Schur's recursion $S(r)\ge3S(r-1)+1$ with $S(1)=1$ (see
+\cite{FredricksenSweet2000}). For fixed $k$ this bound exceeds
+Theorem~\ref{thm:main} once $r$ is large: $(3^r-1)/2>r^{T_k}$ holds exactly
+for $r\ge764$ when $k=14$, and for $r\ge20344$ when $k=16$.
+Corollary~\ref{cor:asymptotic} is a lower bound uniform in $r$ and is not
+affected.
+
+\begin{table}[ht]
+\centering
+\caption{Exponents $e$ of lower bounds $\log_2F(k)\ge e$, rounded to one
+decimal. The last column is Xu's bound with $c=1$.}
+\label{tab:compare}
+\smallskip
+\begin{tabular}{rrrr}
+\hline
+    & Theorem~\ref{thm:main} & \cite{BENTW2017} & \cite{Xu2026}, $c=1$\\
+$k$ & $T_k$ & $2^{k-1}/k$ & $2^{k-1}/(k-1)+2\log_2k$\\
+\hline
+14 & 126.2 & 585.1 & 637.8\\
+15 & 824.6 & 1092.3 & 1178.1\\
+16 & 2252.8 & 2048.0 & 2192.5\\
+17 & 5085.5 & 3855.1 & 4104.2\\
+18 & 10619.6 & 7281.8 & 7718.5\\
+19 & 21351.1 & 13797.1 & 14572.1\\
+20 & 42090.7 & 26214.4 & 27602.7\\
+\hline
+\end{tabular}
+\end{table}
+
+Xu \cite{Xu2026}, in an unrefereed manuscript posted in a public GitHub
+repository in May 2026, gives an argument, combining the colouring of
+\cite{BENTW2017} with the symmetric Lov\'asz local lemma, for
+$F(k)\ge ck^2\,2^{2^{k-1}/(k-1)}$ with an absolute constant $c>0$ and all
+sufficiently large $k$. The stated bound
+replaces the denominator $k$ in \eqref{eq:prior} by $k-1$ and gains a
+polynomial factor, but the coefficient of $2^k/k$ in $\log_2F(k)$ remains
+$1/2$. Xu's statement gives a qualitative constant and an asymptotic
+range. For an illustration, the last column of Table~\ref{tab:compare}
+uses $c=1$. Theorem~\ref{thm:main} exceeds it for every
+$k\ge16$, by the same ratio argument. The difference of the two exponents
+is about $60.27$ at $k=16$ and grows with $k$, so for every $c<2^{60}$ Theorem~\ref{thm:main} is the
+larger bound at every $k\ge16$ at which Xu's bound applies.
+Xu also remarks that sets with few odd parts among their subset sums
+should be highly structured, and suggests that an inverse theorem for
+such sets, combined with an asymmetric or cluster-expansion local lemma,
+might lead to further progress. The present argument carries out a count
+of this kind within the first-moment method: few odd parts force a large
+dyadic relation rank (Lemma~\ref{lem:tradeoff}), and vectors of large rank
+are few (Lemma~\ref{lem:count}).
+
+The scale $2^{2^k/k}$ is also suggested by a first-moment heuristic:
+a typical $k$-set has about $2^k$ distinct subset sums and there are at
+most $N^k$ candidate sets. This heuristic is stated, without proof, in
+the entry for Problem~531 \cite{Somani531} of the public repository
+\texttt{gpt-erdos}, which collects machine-generated (LLM) candidate
+solutions to Erd\H{o}s problems; the entry was added in a batch of
+unreviewed candidate solutions. The public working report on Problem~531
+at \emph{Erd\H{o}s Problem a Day} \cite{White2026}, an AI-assisted report
+dated 26 July 2026, observes that, for the uniformly random colouring, a
+union bound over all $k$-sets cannot go beyond $\log_2N\approx2^k/k$, and
+that the exponent in \eqref{eq:prior} is within a factor two of this
+ceiling.
+The obstacle is to control the structured candidates for which many
+distinct sums may share the same odd part. The proof below does so by
+counting separately at each dyadic relation rank.
+
+\section{Random colouring along doubling chains}\label{sec:colour}
+
+Every positive integer has a unique expression $2^j u$ with $u$ odd
+and $j\ge0$. For each odd $u\le N$, independently choose a uniform random
+$C_u\in\mathbb Z/r\mathbb Z$, and set
+\begin{equation}\label{eq:colour}
+ \chi(2^j u)=C_u+j\pmod r \qquad(2^j u\le N).
+\end{equation}
+The two-colour construction, the repeated-sum argument and the chain bound
+in the next lemma are due to Balogh et al.\ \cite{BENTW2017}.
+We give the arguments for the $r$-colour version used here.
+
+Call a positive vector $a=(a_1,\ldots,a_k)$ \emph{dissociated} when its
+$2^k$ subset sums, including zero, are all distinct. For such a vector,
+write $S(a)$ for its $2^k-1$ positive subset sums and $q(a)$ for the number
+of distinct odd parts among them. Thus $q(a)$ counts the doubling chains
+met by $S(a)$.
+
+\begin{lemma}\label{lem:colour}
+Let $a$ be a positive integer vector with $\sum_i a_i\le N$.
+If $a$ is not dissociated, its nonempty subset sums cannot be monochromatic
+under \eqref{eq:colour}. If $a$ is dissociated, then
+\[
+ q(a)\ge2^{k-1},\qquad
+ \mathbb P(S(a)\text{ is monochromatic})\le r^{1-q(a)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose two different subsets of indices have equal sum. Cancel their
+intersection. Positivity leaves two disjoint nonempty subsets with a common
+sum $y>0$. Their union has sum $2y$, so both $y$ and $2y$ are nonempty
+subset sums in $[N]$. But $\chi(2y)=\chi(y)+1\pmod r$ and $r\ge2$.
+Thus monochromaticity is impossible.
+
+Now suppose $a$ is dissociated. Divide its entries by their largest common
+power of two. At least one resulting entry is odd. Toggling membership of
+that entry pairs subsets of odd sum with subsets of even sum. There are
+therefore exactly $2^{k-1}$ odd subset sums, and they are distinct.
+They have different odd parts, which the common scaling does not change.
+This proves the lower bound for $q(a)$.
+
+Choose one sum from each of the $q(a)$ chains. Their colours are independent
+and uniform, so the probability that they all agree is $r^{1-q(a)}$.
+Requiring the other sums to have that same colour can only reduce this
+probability. More precisely, within each chain all exponents must be
+congruent modulo $r$; when this compatibility holds, the probability is
+exactly $r^{1-q(a)}$, and otherwise it is zero.
+\end{proof}
+
+For the earlier multicolour comparison, take $N=\lfloor r^{(2^{k-1}-1)/k}\rfloor$ in the colouring
+\eqref{eq:colour}. By Lemma~\ref{lem:colour}, the expected number of
+$k$-sets with sum at most $N$ and monochromatic subset sums is at most
+$\binom Nk r^{1-2^{k-1}}\le1/k!<1$.
+
+\section{Boolean collisions in a subspace}\label{sec:collisions}
+
+Encode a nonempty subset of the $k$ generators by a vector with a $1$
+at each chosen position and a $0$ elsewhere. Write
+$\mathcal B_k=\{0,1\}^k\setminus\{0\}$ for the set of these vectors.
+If the sum encoded by $u$ is $t$ times the sum encoded by $v$, the
+corresponding equation has coefficient vector $u-tv$. The following
+linear-algebra lemma counts pairs of subsets and ratios whose coefficient
+vectors lie in a given subspace $W$. Positivity of the generators will give
+the hypothesis on the subspace.
+
+The lemma is of Odlyzko type. Odlyzko's projection argument
+\cite{Odlyzko1988} shows that a $d$-dimensional subspace of $\mathbb R^n$
+contains at most $2^d$ vectors with entries $\pm1$, because such a vector
+is determined by its entries on $d$ suitable coordinates; the same
+argument gives at most $m^d$ vectors with entries in any fixed set of $m$
+real numbers. For a fixed ratio $t>1$, the vectors $u-tv$ with
+$u,v\in\{0,1\}^k$ have entries in the four-element set $\{0,1,-t,1-t\}$,
+and distinct pairs $(u,v)$ give distinct vectors, so this argument already
+bounds by $4^d$ the number of pairs with $u-tv\in W$. What
+Lemma~\ref{lem:collision} adds is uniformity over all real ratios $t>1$:
+when $W$ contains no nonzero Boolean vector, the total number of triples,
+over all $t$, is at most $4^{d+1}$.
+
+\begin{lemma}\label{lem:collision}
+Let $W\subseteq\mathbb R^k$ be a $d$-dimensional subspace satisfying
+$W\cap\mathcal B_k=\varnothing$. There are at most $4^{d+1}$ triples
+\[
+ (u,v,t)\in\mathcal B_k\times\mathcal B_k\times(1,\infty)
+ \quad\text{such that}\quad u-tv\in W.
+\]
+If $W\cap\mathcal B_k\ne\varnothing$, there are infinitely many such triples.
+\end{lemma}
+
+\begin{proof}
+Choose a set $J$ of $d$ coordinate positions such that the coordinate
+projection $\pi_J:W\to\mathbb R^J$ is injective. Such a choice is possible
+by selecting $d$ independent rows of a matrix whose columns form a basis
+of $W$. Equal dimensions make $\pi_J$ an isomorphism; denote its inverse by
+$\Phi:\mathbb R^J\to W$.
+
+Fix the two Boolean restrictions $p=u|_J$ and $z=v|_J$. There are $4^d$
+choices for $(p,z)$. Put $U=\Phi(p)$ and $V=\Phi(z)$. Any triple with these
+restrictions must satisfy
+\begin{equation}\label{eq:fibre}
+ u-tv=U-tV,
+\end{equation}
+because both sides lie in $W$ and have projection $p-tz$.
+
+If every coordinate pair $(U_i,V_i)$ belongs to $\{0,1\}^2$, then $U$ and
+$V$ are Boolean vectors in $W$. The hypothesis forces $U=V=0$.
+Equation~\eqref{eq:fibre} then gives $u=tv$. For Boolean $u,v$ and
+$t>1$, this forces $u=v=0$, contrary to their membership in $\mathcal B_k$.
+
+Otherwise choose an index $i$ with $(U_i,V_i)\notin\{0,1\}^2$.
+For each of the four possibilities $(b,c)=(u_i,v_i)$, the equation
+\[
+ U_i-tV_i=b-tc
+\]
+is a nonidentical affine equation in $t$ and hence has at most one solution.
+Thus there are at most four possible values of $t$. For a fixed $t>1$,
+the four numbers $0,1,-t,1-t$ are distinct, so \eqref{eq:fibre} determines
+$(u_i,v_i)$ uniquely at every coordinate. There are at most four triples
+for each $(p,z)$, proving the bound. This argument also covers $d=0$.
+
+Finally, if $b\in W\cap\mathcal B_k$, then
+$(b,b,t)$ is an admissible triple for every $t>1$, since $(1-t)b\in W$.
+\end{proof}
+
+For a positive real vector $a$, define
+\begin{align*}
+ \mathcal D(a)&=\{u-2^jv:u,v\in\mathcal B_k,\ j\in\mathbb Z_{\ge1},
+                         \ a\cdot u=2^j a\cdot v\},\\
+ W(a)&=\operatorname{span}_{\mathbb R}\mathcal D(a),\qquad
+ d(a)=\dim W(a).
+\end{align*}
+Here $a\cdot u$ denotes the ordinary scalar product, which is the subset
+sum selected by $u$. We have $W(a)\subseteq a^\perp$, so $d(a)\le k-1$.
+Moreover, positivity of $a$ implies $W(a)\cap\mathcal B_k=\varnothing$.
+The subspace has a rational basis, since its generators have integer coordinates.
+
+\begin{lemma}\label{lem:tradeoff}
+For a dissociated positive integer vector $a$ with $d=d(a)$,
+\begin{equation}\label{eq:chainrank}
+ q(a)\ge\max\{2^{k-1},\ 2^k-1-4^{d+1}\}.
+\end{equation}
+If $k\ge5$, then in particular
+\begin{equation}\label{eq:linear}
+ q(a)\ge (k-d)\frac{2^k}{k+4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Two distinct sums with the same odd part, with the larger sum first,
+give a unique triple $(u,v,2^j)$ counted in Lemma~\ref{lem:collision} for
+$W(a)$. Uniqueness uses dissociation. A chain containing $h$ sums
+contributes $h-1$ to $|S(a)|-q(a)$ and $\binom h2$ such pairs.
+Since $h-1\le\binom h2$ for $h\ge1$, summing over chains gives
+$2^k-1-q(a)\le4^{d+1}$. Combine this with Lemma~\ref{lem:colour}
+to obtain \eqref{eq:chainrank}.
+
+To prove \eqref{eq:linear}, put $D=(k-3)/2$. If $d\ge D$, then
+$k-d\le(k+3)/2<(k+4)/2$, so the first term in \eqref{eq:chainrank}
+suffices. On $[0,D]$ consider the convex function
+\[
+ h(x)=4^{x+1}+1-\frac{2^k(x+4)}{k+4}.
+\]
+For $k\ge5$, its endpoint values satisfy
+\[
+ h(0)=5-\frac{2^{k+2}}{k+4}\le0,\qquad
+ h(D)=1-\frac{2^{k-1}}{k+4}\le0.
+\]
+Indeed $2^{k-1}\ge k+4$ holds at $k=5$ and persists by induction.
+Convexity places $h(x)$ below the chord joining its endpoint values.
+Thus $h(d)\le0$ for $0\le d\le D$, which is precisely
+$2^k-1-4^{d+1}\ge(k-d)2^k/(k+4)$.
+\end{proof}
+
+\section{Counting generator vectors by rank}\label{sec:count}
+
+\begin{lemma}\label{lem:count}
+Let $N\ge2$, put $L_N=\lfloor\log_2N\rfloor$, and set $M=4^kL_N$.
+For each $0\le d\le k-1$, the number of ordered positive integer vectors
+$a$ satisfying $\sum_i a_i\le N$ and $d(a)=d$ is at most
+\begin{equation}\label{eq:count}
+ M^d N^{k-d}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For an eligible vector $a$, every relation $a\cdot u=2^j a\cdot v$ has
+$1\le a\cdot v$ and $a\cdot u\le N$. Hence $j\le L_N$.
+Every vector in $\mathcal D(a)$ therefore belongs to the fixed list
+\[
+ \{u-2^jv:u,v\in\mathcal B_k,\ 1\le j\le L_N\},
+\]
+which has at most $4^kL_N=M$ members. A space $W(a)$ of dimension $d$
+has a basis chosen from that list. There are at most $M^d$ ordered choices
+for a basis, with one empty choice when $d=0$.
+
+Fix a linearly independent choice. The $d$ equations asserting that $a$ is
+orthogonal to it have rank $d$. Fix pivot columns for this particular
+system. Choosing its $k-d$ free coordinates from $[N]$ determines the
+remaining coordinates uniquely, so at most $N^{k-d}$ positive integer
+vectors in $[N]^k$ satisfy the system. This bound can count vectors whose
+sum exceeds $N$ or whose relation rank is larger; that only enlarges the
+upper bound. Every eligible rank-$d$ vector is included for at least one
+basis. Summing over bases proves \eqref{eq:count}.
+\end{proof}
+
+\section{The first moment}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First $T_k\ge1$ for $k\ge14$. To verify this, put
+$P(k)=(4k^2+1)(k+4)$. The inequality $2^{14}\ge P(14)$ holds, and
+\[
+ 2P(k)-P(k+1)=4k^3+4k^2-43k-17>0\qquad(k\ge14).
+\]
+Induction yields $2^k\ge P(k)$, which is equivalent to $T_k\ge1$.
+Set $N=\lfloor r^{T_k}\rfloor\ge2$ and use the colouring
+\eqref{eq:colour}.
+
+With $\tau=\log_2r\ge1$ and $T_k\le2^k$, the list size from
+Lemma~\ref{lem:count} satisfies
+\begin{equation}\label{eq:list}
+ M=4^k\lfloor\log_2N\rfloor\le8^k \tau\le r^{4k}.
+\end{equation}
+For the last inequality, use $\log_2\tau\le \tau$ for $\tau\ge1$ and
+$3k+\tau\le4k\tau$ for $k,\tau\ge1$.
+
+Let $X$ count the $k$-element sets $A$ with $\sum_{a\in A}a\le N$ and
+$\FS(A)$ monochromatic. Non-dissociated sets contribute zero by
+Lemma~\ref{lem:colour}. We may overcount the remaining sets by ordered
+generator vectors. Combining Lemmas~\ref{lem:colour}, \ref{lem:tradeoff}
+and \ref{lem:count}, then \eqref{eq:list}, gives
+\begin{align*}
+ \mathbb E X
+ &\le\sum_{d=0}^{k-1} M^d N^{k-d}
+                  r^{\,1-(k-d)2^k/(k+4)}\\
+ &\le\sum_{d=0}^{k-1} r^{\,1+4kd-4k^2(k-d)}\\
+ &\le k r^{\,1-4k}<1.
+\end{align*}
+Indeed the exponent in the second sum increases with $d$ and equals
+$1-4k$ at $d=k-1$. The final inequality holds for every $r\ge2$ and
+$k\ge1$. Since $X$ is a nonnegative integer, some colouring has $X=0$.
+Thus $F(k,r)>N$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:asymptotic}]
+Since $F(k,r)$ is an integer, Theorem~\ref{thm:main} gives
+$F(k,r)\ge\lfloor r^{T_k}\rfloor+1>r^{T_k}$. Hence
+$\log_rF(k,r)>T_k$, and
+\[
+ \frac{T_k}{2^k/k}=\frac{k}{k+4}-\frac{4k^3}{2^k}\longrightarrow1.
+\]
+The error depends only on $k$, which proves uniformity in $r$.
+\end{proof}
+
+\section{Examples and the scope of the method}
+
+The family $a=(1,4,\ldots,4^{k-1})$ illustrates why a uniform
+improvement of the half-cube chain bound is unavailable. Base-four
+expansions make all its subset sums distinct. If $4^m$ is the least
+selected generator, dividing the sum by $4^m$ gives $1$ plus a sum of
+higher powers of four. This is odd and is a subset sum containing $1$.
+Conversely every subset sum containing $1$ is odd, so the distinct odd
+parts are exactly these $2^{k-1}$ sums. Thus $q(a)=2^{k-1}$. The relations $e_{i+1}-4e_i$ are independent,
+where $e_i$ denotes the $i$th standard coordinate vector, so $d(a)=k-1$.
+The small chain count occurs together with high relation rank,
+exactly the regime handled by the counting lemma.
+
+In contrast, $a=(1,2,\ldots,2^{k-1})$ also has distinct subset sums,
+but for $k\ge2$ the sums $1$ and $2$ already violate colour compatibility.
+Thus dissociation is necessary for a bad event in our colouring, but is
+not sufficient. The proof needs only the upper probability bound and so
+can leave these further exclusions unused.
+
+For a real subspace $W$ containing no nonzero Boolean vector,
+Lemma~\ref{lem:collision} controls all real ratios $t>1$ in a single bound.
+The absence of a nonzero Boolean vector is its exact finiteness condition.
+The application to Folkman numbers additionally uses two facts
+specific to doubling: Lemma~\ref{lem:colour} gives a half-cube of distinct
+odd parts, and the relation list has only $\lfloor\log_2N\rfloor$ possible
+exponents. For a different family of ratios, both the chain lower bound
+and the finite relation-list count would have to be supplied.
+
+\begin{remark}[The first-moment threshold]\label{rem:threshold}
+The constant $1$ in Corollary~\ref{cor:asymptotic} is the largest leading
+coefficient obtainable by proving $\mathbb EX<1$ for the colouring
+distribution \eqref{eq:colour}. A positive
+integer vector $a$ is called \emph{generic} if $a\cdot u\ne2^ja\cdot v$ whenever
+$u,v\in\mathcal B_k$, $j\ge0$, and $u\ne v$ or $j\ge1$. The $2^k-1$
+nonempty subset sums of a generic vector are distinct and have distinct
+odd parts. They therefore lie in different doubling chains and are
+monochromatic with probability exactly $r^{2-2^k}$. Each excluded
+relation is a nonzero linear equation, and $j\le L_N$ when the sum is at
+most $N$. Hence, as in the proof of Lemma~\ref{lem:count}, at most
+$4^k(L_N+1)N^{k-1}$ positive integer vectors with sum at most $N$ are not
+generic, while there are $\binom Nk$ positive integer vectors with sum
+at most $N$ in total. Consequently, if $\log_rN\ge(1+\varepsilon)2^k/k$
+for a fixed $\varepsilon>0$, the expected number of $k$-sets $A$ with
+$\sum_{a\in A}a\le N$ and $\FS(A)$ monochromatic is at least
+$(1-o(1))N^kr^{2-2^k}/(k!)^2$, which tends to infinity as $k\to\infty$.
+For the factor $1-o(1)$: we have $\binom Nk\ge(1-k^2/N)N^k/k!$, and generic
+vectors have distinct entries, so at least
+$(1-k^2/N-k!\,4^k(L_N+1)/N)N^k/(k!)^2$ generic $k$-sets have sum at most
+$N$; both error terms tend to $0$ because $N$ is at least doubly exponential in $k$.
+At this scale the expectation exceeds one. The existence of a
+colouring with $X=0$ then requires another argument. Obtaining a larger
+leading coefficient by the same expectation test would require a different
+colouring distribution. For the uniformly random colouring, the corresponding
+union-bound ceiling $\log_2N\approx2^k/k$ was observed in the public report
+\cite{White2026}, which also notes that the exponent in \eqref{eq:prior} is
+within a factor two of it.
+\end{remark}
+
+\section*{AI assistance}
+
+I used OpenAI Codex to develop the initial argument and draft the
+manuscript, following the approach described in \emph{Proof Engine 2.0}
+\cite{LiProofEngineTwo2026}. For related methods, see
+\emph{Proof Engine Infrastructure} \cite{LiProofEngine2026}.
+I take responsibility for the mathematical claims, proofs, citations
+and exposition.
+
+\bibliographystyle{plain}\bibliography{references}
+
+\end{document}

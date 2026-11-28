@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the paper using the reference below."
+title: "Dyadic Relation Rank and Lower Bounds for Finite-Sums Folkman Numbers"
+version: "1.0.0"
+url: https://github.com/crabsatellite/erdos-531-folkman-lower-bound
+authors:
+  - family-names: Li
+    given-names: Alex Chengyu
+preferred-citation:
+  type: article
+  title: "Dyadic Relation Rank and Lower Bounds for Finite-Sums Folkman Numbers"
+  authors:
+    - family-names: Li
+      given-names: Alex Chengyu
+  url: https://github.com/crabsatellite/erdos-531-folkman-lower-bound/releases/tag/v1.0.0
